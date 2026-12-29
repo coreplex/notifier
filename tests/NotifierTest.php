@@ -4,91 +4,91 @@ namespace Coreplex\Notifier\Tests;
 
 class NotifierTest extends BaseTest
 {
-    public function testNotifierImplementsContract()
+    public function testNotifierImplementsContract(): void
     {
         $notifier = $this->notifier();
 
         $this->assertInstanceOf('Coreplex\\Notifier\\Contracts\\Notifier', $notifier);
     }
 
-    public function testNotifyMethodReturnsNotifier()
+    public function testNotifyMethodReturnsNotifier(): void
     {
         $notifier = $this->notifier();
 
         $this->assertInstanceOf('Coreplex\\Notifier\\Contracts\\Notifier', $notifier->notify('info'));
     }
 
-    public function testNotificationLevelCanBeCalledDynamically()
+    public function testNotificationLevelCanBeCalledDynamically(): void
     {
         $notifier = $this->notifier();
 
         $this->assertInstanceOf('Coreplex\\Notifier\\Contracts\\Notifier', $notifier->info());
     }
 
-    public function testCallingNonExistantNotificationLevelThrowsException()
+    public function testCallingNonExistantNotificationLevelThrowsException(): void
     {
-        $this->setExpectedException('Coreplex\\Notifier\\Exceptions\\LevelNotSetException');
+        $this->expectException('Coreplex\\Notifier\\Exceptions\\LevelNotSetException');
 
         $notifier = $this->notifier();
 
         $notifier->notify('fooBar');
     }
 
-    public function testRenderDoesNotFailIfNoNotificationsHaveBeenSet()
+    public function testRenderDoesNotFailIfNoNotificationsHaveBeenSet(): void
     {
         $notifier = $this->notifier();
 
         $this->assertEquals('', $notifier->render());
     }
 
-    public function testRenderingNotificationsWithoutDynamicData()
+    public function testRenderingNotificationsWithoutDynamicData(): void
     {
         $notifier = $this->notifier()->notify('info');
 
-        $this->assertInternalType('string', $notifier->render());
+        $this->assertIsString($notifier->render());
     }
 
-    public function testRenderWrapsNotificationsInScriptTags()
+    public function testRenderWrapsNotificationsInScriptTags(): void
     {
         $notifier = $this->notifier()->notify('info');
 
-        $this->assertContains('script', $notifier->render());
+        $this->assertStringContainsString('script', $notifier->render());
     }
 
-    public function testDynamicDataGetsAddedToTemplate()
+    public function testDynamicDataGetsAddedToTemplate(): void
     {
         $notifier = $this->notifier()->notify('info', ['title' => 'foo']);
 
-        $this->assertContains('foo', $notifier->render());
+        $this->assertStringContainsString('foo', $notifier->render());
     }
 
-    public function testDriverReturnsTheNotifier()
+    public function testDriverReturnsTheNotifier(): void
     {
         $notifier = $this->notifier();
 
         $this->assertInstanceOf('Coreplex\\Notifier\\Contracts\\Notifier', $notifier->driver('alertify'));
     }
 
-    public function testExceptionIsThrownWhenAccessingUnRegisteredNotifier()
+    public function testExceptionIsThrownWhenAccessingUnRegisteredNotifier(): void
     {
-        $this->setExpectedException('Coreplex\\Notifier\\Exceptions\\NotifierNotSetException');
+        $this->expectException('Coreplex\\Notifier\\Exceptions\\NotifierNotSetException');
 
         $notifier = $this->notifier();
 
         $notifier->driver('fooBar');
     }
 
-    public function testStylesReturnsString()
+    public function testStylesReturnsString(): void
     {
         $notifier = $this->notifier();
 
-        $this->assertInternalType('string', $notifier->styles());
+        $this->assertIsString($notifier->styles());
     }
 
-    public function testScriptsReturnsString()
+    public function testScriptsReturnsString(): void
     {
         $notifier = $this->notifier();
 
-        $this->assertInternalType('string', $notifier->scripts());
+        $this->assertIsString($notifier->scripts());
     }
 }

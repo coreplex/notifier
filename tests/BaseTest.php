@@ -2,13 +2,19 @@
 
 namespace Coreplex\Notifier\Tests;
 
+use Coreplex\Core\Session\Native;
 use Coreplex\Notifier\Notifier;
 use Coreplex\Notifier\Parser;
-use Coreplex\Core\Session\Native;
-use PHPUnit_Framework_TestCase;
+use PHPUnit\Framework\TestCase;
 
-class BaseTest extends PHPUnit_Framework_TestCase
+abstract class BaseTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $_SESSION = [];
+    }
+
     /**
      * Get a notifier instance.
      *
@@ -26,7 +32,7 @@ class BaseTest extends PHPUnit_Framework_TestCase
      */
     protected function parser()
     {
-        return new Parser();
+        return new Parser;
     }
 
     /**
@@ -46,7 +52,7 @@ class BaseTest extends PHPUnit_Framework_TestCase
      */
     protected function config()
     {
-        return require __DIR__ . '/../config/notifier.php';
+        return require __DIR__.'/../config/notifier.php';
     }
 
     /**
@@ -56,11 +62,6 @@ class BaseTest extends PHPUnit_Framework_TestCase
      */
     protected function coreConfig()
     {
-        return require __DIR__ . '/../vendor/coreplex/core/config/coreplex.php';
-    }
-
-    public function testCommon()
-    {
-        //
+        return require __DIR__.'/../vendor/coreplex/core/config/coreplex.php';
     }
 }

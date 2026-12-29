@@ -4,28 +4,28 @@ namespace Coreplex\Notifier\Tests;
 
 class ParserTest extends BaseTest
 {
-    public function testParseReturnsString()
+    public function testParseReturnsString(): void
     {
         $parser = $this->parser();
         $template = 'hello world';
 
-        $this->assertInternalType('string', $parser->parse($template));
+        $this->assertIsString($parser->parse($template));
     }
 
-    public function testParserReplacesPlaceholders()
+    public function testParserReplacesPlaceholders(): void
     {
         $parser = $this->parser();
         $template = '{{ foo }} [if:baz] {{ baz }} [endif]';
         $parsed = $parser->parse($template, [
             'foo' => 'bar',
-            'baz' => 'qux'
+            'baz' => 'qux',
         ]);
 
-        $this->assertContains('bar', $parsed);
-        $this->assertContains('qux', $parsed);
+        $this->assertStringContainsString('bar', $parsed);
+        $this->assertStringContainsString('qux', $parsed);
     }
 
-    public function testIfStatementsAreRemovedIfReplacementIsNotSet()
+    public function testIfStatementsAreRemovedIfReplacementIsNotSet(): void
     {
         $parser = $this->parser();
         $template = '{{ foo }} [if:baz] {{ baz }} [endif]';
@@ -33,11 +33,11 @@ class ParserTest extends BaseTest
             'foo' => 'bar',
         ]);
 
-        $this->assertContains('bar', $parsed);
-        $this->assertNotContains('qux', $parsed);
+        $this->assertStringContainsString('bar', $parsed);
+        $this->assertStringNotContainsString('qux', $parsed);
     }
 
-    public function testEqualToIfStatementIsReplacedIfTrue()
+    public function testEqualToIfStatementIsReplacedIfTrue(): void
     {
         $parser = $this->parser();
 
@@ -45,14 +45,14 @@ class ParserTest extends BaseTest
 
         $parsed = $parser->parse($template, [
             'foo' => 'bar',
-            'baz' => 'qux'
+            'baz' => 'qux',
         ]);
 
-        $this->assertContains('bar', $parsed);
-        $this->assertContains('qux', $parsed);
+        $this->assertStringContainsString('bar', $parsed);
+        $this->assertStringContainsString('qux', $parsed);
     }
 
-    public function testEqualToIfStatementIsNotReplacedIfFalse()
+    public function testEqualToIfStatementIsNotReplacedIfFalse(): void
     {
         $parser = $this->parser();
 
@@ -60,14 +60,14 @@ class ParserTest extends BaseTest
 
         $parsed = $parser->parse($template, [
             'foo' => 'bar',
-            'baz' => 'qux'
+            'baz' => 'qux',
         ]);
 
-        $this->assertContains('bar', $parsed);
-        $this->assertNotContains('qux', $parsed);
+        $this->assertStringContainsString('bar', $parsed);
+        $this->assertStringNotContainsString('qux', $parsed);
     }
 
-    public function testEqualToIfDoesNotEqualStatementIsReplacedIfTrue()
+    public function testEqualToIfDoesNotEqualStatementIsReplacedIfTrue(): void
     {
         $parser = $this->parser();
 
@@ -75,14 +75,14 @@ class ParserTest extends BaseTest
 
         $parsed = $parser->parse($template, [
             'foo' => 'bar',
-            'baz' => 'qux'
+            'baz' => 'qux',
         ]);
 
-        $this->assertContains('bar', $parsed);
-        $this->assertContains('qux', $parsed);
+        $this->assertStringContainsString('bar', $parsed);
+        $this->assertStringContainsString('qux', $parsed);
     }
 
-    public function testEqualToIfDoesNotEqualStatementIsNotReplacedIfFalse()
+    public function testEqualToIfDoesNotEqualStatementIsNotReplacedIfFalse(): void
     {
         $parser = $this->parser();
 
@@ -90,14 +90,14 @@ class ParserTest extends BaseTest
 
         $parsed = $parser->parse($template, [
             'foo' => 'bar',
-            'baz' => 'qux'
+            'baz' => 'qux',
         ]);
 
-        $this->assertContains('bar', $parsed);
-        $this->assertNotContains('qux', $parsed);
+        $this->assertStringContainsString('bar', $parsed);
+        $this->assertStringNotContainsString('qux', $parsed);
     }
 
-    public function testEqualToIfGreaterThanStatementIsReplacedIfTrue()
+    public function testEqualToIfGreaterThanStatementIsReplacedIfTrue(): void
     {
         $parser = $this->parser();
 
@@ -105,14 +105,14 @@ class ParserTest extends BaseTest
 
         $parsed = $parser->parse($template, [
             'foo' => 'bar',
-            'baz' => 1
+            'baz' => 1,
         ]);
 
-        $this->assertContains('bar', $parsed);
-        $this->assertContains('1', $parsed);
+        $this->assertStringContainsString('bar', $parsed);
+        $this->assertStringContainsString('1', $parsed);
     }
 
-    public function testEqualToIfGreaterThanStatementIsNotReplacedIfFalse()
+    public function testEqualToIfGreaterThanStatementIsNotReplacedIfFalse(): void
     {
         $parser = $this->parser();
 
@@ -120,14 +120,14 @@ class ParserTest extends BaseTest
 
         $parsed = $parser->parse($template, [
             'foo' => 'bar',
-            'baz' => 2
+            'baz' => 2,
         ]);
 
-        $this->assertContains('bar', $parsed);
-        $this->assertNotContains('2', $parsed);
+        $this->assertStringContainsString('bar', $parsed);
+        $this->assertStringNotContainsString('2', $parsed);
     }
 
-    public function testEqualToIfGreaterThanOrEqualStatementIsReplacedIfTrue()
+    public function testEqualToIfGreaterThanOrEqualStatementIsReplacedIfTrue(): void
     {
         $parser = $this->parser();
 
@@ -135,14 +135,14 @@ class ParserTest extends BaseTest
 
         $parsed = $parser->parse($template, [
             'foo' => 'bar',
-            'baz' => 1
+            'baz' => 1,
         ]);
 
-        $this->assertContains('bar', $parsed);
-        $this->assertContains('1', $parsed);
+        $this->assertStringContainsString('bar', $parsed);
+        $this->assertStringContainsString('1', $parsed);
     }
 
-    public function testEqualToIfGreaterThanOrEqualStatementIsNotReplacedIfFalse()
+    public function testEqualToIfGreaterThanOrEqualStatementIsNotReplacedIfFalse(): void
     {
         $parser = $this->parser();
 
@@ -150,14 +150,14 @@ class ParserTest extends BaseTest
 
         $parsed = $parser->parse($template, [
             'foo' => 'bar',
-            'baz' => 2
+            'baz' => 2,
         ]);
 
-        $this->assertContains('bar', $parsed);
-        $this->assertNotContains('2', $parsed);
+        $this->assertStringContainsString('bar', $parsed);
+        $this->assertStringNotContainsString('2', $parsed);
     }
 
-    public function testEqualToIfLessThanStatementIsReplacedIfTrue()
+    public function testEqualToIfLessThanStatementIsReplacedIfTrue(): void
     {
         $parser = $this->parser();
 
@@ -165,14 +165,14 @@ class ParserTest extends BaseTest
 
         $parsed = $parser->parse($template, [
             'foo' => 'bar',
-            'baz' => 1
+            'baz' => 1,
         ]);
 
-        $this->assertContains('bar', $parsed);
-        $this->assertContains('1', $parsed);
+        $this->assertStringContainsString('bar', $parsed);
+        $this->assertStringContainsString('1', $parsed);
     }
 
-    public function testEqualToIfLessThanStatementIsNotReplacedIfFalse()
+    public function testEqualToIfLessThanStatementIsNotReplacedIfFalse(): void
     {
         $parser = $this->parser();
 
@@ -180,14 +180,14 @@ class ParserTest extends BaseTest
 
         $parsed = $parser->parse($template, [
             'foo' => 'bar',
-            'baz' => 2
+            'baz' => 2,
         ]);
 
-        $this->assertContains('bar', $parsed);
-        $this->assertNotContains('2', $parsed);
+        $this->assertStringContainsString('bar', $parsed);
+        $this->assertStringNotContainsString('2', $parsed);
     }
 
-    public function testEqualToIfLessThanOrEqualStatementIsReplacedIfTrue()
+    public function testEqualToIfLessThanOrEqualStatementIsReplacedIfTrue(): void
     {
         $parser = $this->parser();
 
@@ -195,14 +195,14 @@ class ParserTest extends BaseTest
 
         $parsed = $parser->parse($template, [
             'foo' => 'bar',
-            'baz' => 1
+            'baz' => 1,
         ]);
 
-        $this->assertContains('bar', $parsed);
-        $this->assertContains('1', $parsed);
+        $this->assertStringContainsString('bar', $parsed);
+        $this->assertStringContainsString('1', $parsed);
     }
 
-    public function testEqualToIfLessThanOrEqualStatementIsNotReplacedIfFalse()
+    public function testEqualToIfLessThanOrEqualStatementIsNotReplacedIfFalse(): void
     {
         $parser = $this->parser();
 
@@ -210,10 +210,10 @@ class ParserTest extends BaseTest
 
         $parsed = $parser->parse($template, [
             'foo' => 'bar',
-            'baz' => 2
+            'baz' => 2,
         ]);
 
-        $this->assertContains('bar', $parsed);
-        $this->assertNotContains('2', $parsed);
+        $this->assertStringContainsString('bar', $parsed);
+        $this->assertStringNotContainsString('2', $parsed);
     }
 }
