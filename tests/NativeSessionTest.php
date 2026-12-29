@@ -2,17 +2,9 @@
 
 namespace Coreplex\Notifier\Tests;
 
-use Coreplex\Notifier\Session\Native;
-
 class NativeSessionTest extends BaseTest
 {
-    public function setUp()
-    {
-        // Fixes issues with session_start and phpunit
-        @session_start();
-    }
-
-    public function testSessionHasValue()
+    public function testSessionHasValue(): void
     {
         $session = $this->session();
         $session->put('foo', 'bar');
@@ -20,7 +12,7 @@ class NativeSessionTest extends BaseTest
         $this->assertEquals(true, $session->has('foo'));
     }
 
-    public function testValueCanBeRetrievedFromSession()
+    public function testValueCanBeRetrievedFromSession(): void
     {
         $session = $this->session();
         $session->put('foo', 'bar');
@@ -28,7 +20,7 @@ class NativeSessionTest extends BaseTest
         $this->assertEquals('bar', $session->get('foo'));
     }
 
-    public function testValueCanBeStoredInSession()
+    public function testValueCanBeStoredInSession(): void
     {
         $session = $this->session();
         $session->put('foo', 'bar');
@@ -36,7 +28,7 @@ class NativeSessionTest extends BaseTest
         $this->assertEquals(true, $session->has('foo'));
     }
 
-    public function testValueCanBeRemovedFromSession()
+    public function testValueCanBeRemovedFromSession(): void
     {
         $session = $this->session();
         $session->put('foo', 'bar');
@@ -45,7 +37,7 @@ class NativeSessionTest extends BaseTest
         $this->assertEquals(false, $session->has('foo'));
     }
 
-    public function testValueCanBeFlashedToSession()
+    public function testValueCanBeFlashedToSession(): void
     {
         $session = $this->session();
         $session->flash('foo', 'bar');
